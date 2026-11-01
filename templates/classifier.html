@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Fruit Classifier</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Your CSS -->
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-dark bg-dark">
+
+    <div class="container">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="/"
+        >
+            🍎 AI Fruit Classifier
+        </a>
+
+        <a
+            href="/"
+            class="btn btn-outline-light btn-sm"
+        >
+            <i class="bi bi-house"></i>
+            Home
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="container py-5">
+
+    <!-- PAGE TITLE -->
+
+    <div class="text-center mb-5">
+
+        <span class="badge bg-primary mb-2"style="background-color: transparent !important;
+             color: red !important;
+             font-size: 20px;
+             border: 2px solid red;
+             margin:5px;
+             font-weight: 700;">
+            CNN DEEP LEARNING
+        </span>
+
+        <h1 class="fw-bold">
+            Fruit Image Classification
+        </h1>
+
+        <p class="text-muted">
+            Upload an image and let our AI identify the fruit.
+        </p>
+
+    </div>
+
+
+    <div class="row justify-content-center g-4">
+
+
+        <!-- =========================
+             UPLOAD CARD
+        ========================= -->
+
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card shadow border-0 p-4 h-100">
+
+                <h3 class="fw-bold mb-4">
+
+                    <i class="bi bi-cloud-arrow-up text-primary"></i>
+
+                    Upload Image
+
+                </h3>
+
+
+                <!-- DROP ZONE -->
+
+                <div
+                    class="drop-zone"
+                    id="drop-zone"
+                >
+
+                    <div class="upload-icon">
+
+                        <i class="bi bi-image"></i>
+
+                    </div>
+
+                    <h5 class="mt-3">
+                        Upload your fruit image
+                    </h5>
+
+                    <p class="text-muted mb-2">
+
+                        Click here to choose an image
+
+                    </p>
+
+                    <small class="text-muted">
+
+                        JPG, JPEG or PNG
+
+                    </small>
+
+                </div>
+
+
+                <!-- FILE INPUT -->
+
+                <input
+                    type="file"
+                    id="file-input"
+                    accept="image/png,image/jpeg,image/jpg"
+                    hidden
+                >
+
+
+                <!-- =========================
+                     SELECTED IMAGE PREVIEW
+                ========================= -->
+
+                <div
+                    id="preview-container"
+                    class="mt-4"
+                    style="display:none;"
+                >
+
+                    <h6 class="fw-bold">
+
+                        <i class="bi bi-eye"></i>
+
+                        Selected Image
+
+                    </h6>
+
+
+                    <div class="text-center">
+
+                        <img
+                            id="preview-image"
+                            src=""
+                            alt="Selected Image"
+                            class="img-fluid rounded shadow-sm"
+                            style="
+                                max-height:300px;
+                                width:100%;
+                                object-fit:contain;
+                            "
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     PREDICT BUTTON
+                ========================= -->
+
+                <button
+                    id="btn"
+                    class="btn btn-primary btn-lg w-100 mt-4"
+                    style="display:none;"
+                >
+
+                    <i class="bi bi-magic"></i>
+
+                    Predict Fruit
+
+                </button>
+
+
+                <!-- =========================
+                     LOADING
+                ========================= -->
+
+                <div
+                    id="loading"
+                    class="text-center mt-4"
+                    style="display:none;"
+                >
+
+                    <div
+                        class="spinner-border text-primary"
+                        role="status"
+                    >
+                    </div>
+
+                    <p class="text-muted mt-2">
+
+                        AI is analyzing your image...
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             RESULT CARD
+        ========================= -->
+
+        <div class="col-lg-5 col-md-8">
+
+            <div
+                id="result"
+                class="card shadow border-0 p-4"
+                style="display:none;"
+            >
+
+                <!-- RESULT TITLE -->
+
+                <div class="text-center mb-3">
+
+                    <span class="badge bg-success"style="background-color: transparent !important;
+             color: green !important;
+             font-size: 20px;
+             border: 2px solid green;
+             margin:5px;
+             font-weight: 700;">
+
+                        <i class="bi bi-check-circle"></i>
+
+                        Prediction Complete
+
+                    </span>
+
+                    <h3 class="fw-bold mt-3">
+
+                        AI Result
+
+                    </h3>
+
+                </div>
+
+
+                <!-- =========================
+                     RESULT IMAGE
+                ========================= -->
+
+                <div class="text-center">
+
+                    <h6 class="text-muted">
+
+                        Analyzed Image
+
+                    </h6>
+
+
+                    <div class="result-image-container">
+
+                        <img
+                            id="result-image"
+                            src=""
+                            alt="Analyzed Image"
+                            class="img-fluid rounded shadow-sm"
+                            style="
+                                max-height:280px;
+                                width:100%;
+                                object-fit:contain;
+                            "
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     PREDICTION
+                ========================= -->
+
+                <div class="text-center mt-4">
+
+                    <p class="text-muted mb-1">
+
+                        Detected Fruit
+
+                    </p>
+
+
+                    <h2
+                        id="res-name"
+                        class="text-primary fw-bold"
+                    >
+
+                    </h2>
+
+                </div>
+
+
+                <!-- =========================
+                     CONFIDENCE
+                ========================= -->
+
+                <div class="mt-4">
+
+                    <div class="d-flex justify-content-between">
+
+                        <span class="fw-semibold">
+
+                            Confidence
+
+                        </span>
+
+
+                        <strong
+                            class="text-success"
+                        >
+
+                            <span id="res-conf">
+                                0
+                            </span>%
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- PROGRESS BAR -->
+
+                    <div
+                        class="progress mt-2"
+                        style="height:12px;"
+                    >
+
+                        <div
+                            id="confidence-bar"
+                            class="progress-bar bg-success"
+                            role="progressbar"
+                            style="width:0%;"
+                        >
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     ABOUT FRUIT
+                ========================= -->
+
+                <div
+                    class="mt-4 p-3 rounded"
+                    style="background:#f8f9fa;"
+                >
+
+                    <h5 class="fw-bold">
+
+                        <i
+                            class="bi bi-info-circle text-primary"
+                        ></i>
+
+                        About this fruit
+
+                    </h5>
+
+
+                    <p
+                        id="res-about"
+                        class="text-muted mb-0"
+                    >
+
+                        Information will appear here.
+
+                    </p>
+
+                </div>
+
+
+                <!-- =========================
+                     MODEL INFORMATION
+                ========================= -->
+
+                <div class="mt-4">
+
+                    <div class="row text-center">
+
+                        <div class="col-6">
+
+                            <div class="border rounded p-3">
+
+                                <i
+                                    class="bi bi-cpu text-primary fs-4"
+                                ></i>
+
+                                <p class="mb-0 mt-1 text-muted">
+                                    Model
+                                </p>
+
+                                <strong>
+                                    CNN
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <div class="border rounded p-3">
+
+                                <i
+                                    class="bi bi-graph-up-arrow text-success fs-4"
+                                ></i>
+
+                                <p class="mb-0 mt-1 text-muted">
+                                    Task
+                                </p>
+
+                                <strong>
+                                    Classification
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     TRY AGAIN
+                ========================= -->
+
+                <button
+                    id="try-again"
+                    class="btn btn-outline-primary w-100 mt-4"
+                >
+
+                    <i class="bi bi-arrow-repeat"></i>
+
+                    Classify Another Image
+
+                </button>
+                <a
+    href="{{ url_for('performance') }}"
+    class="btn btn-outline-primary w-100 mt-4"
+>
+    <i class="bi bi-bar-chart"></i>
+    Performance
+</a>
+
+            </div>
+
+
+            <!-- =========================
+                 EMPTY RESULT
+            ========================= -->
+
+            <div
+                id="empty-result"
+                class="card shadow border-0 p-5 text-center"
+            >
+
+                <div class="mb-3">
+
+                    <i
+                        class="bi bi-robot text-primary"
+                        style="font-size:60px;"
+                    ></i>
+
+                </div>
+
+                <h4 class="fw-bold">
+
+                    Waiting for Image
+
+                </h4>
+
+                <p class="text-muted">
+
+                    Upload an image to see the
+                    AI prediction here.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="bg-dark text-white text-center py-4">
+
+    <h5>
+        🍎 AI Fruit Classifier
+    </h5>
+
+    <p class="text-secondary mb-0">
+
+        Image Classification using
+        CNN & Python
+
+    </p>
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    // Get elements
+
+    const dz =
+        document.getElementById("drop-zone");
+
+    const fi =
+        document.getElementById("file-input");
+
+    const btn =
+        document.getElementById("btn");
+
+    const previewContainer =
+        document.getElementById("preview-container");
+
+    const previewImage =
+        document.getElementById("preview-image");
+
+    const result =
+        document.getElementById("result");
+
+    const resultImage =
+        document.getElementById("result-image");
+
+    const emptyResult =
+        document.getElementById("empty-result");
+
+    const loading =
+        document.getElementById("loading");
+
+    const confidenceBar =
+        document.getElementById("confidence-bar");
+
+    const tryAgain =
+        document.getElementById("try-again");
+
+
+    // =================================
+    // CLICK DROP ZONE
+    // =================================
+
+    dz.onclick = function() {
+
+        fi.click();
+
+    };
+
+
+    // =================================
+    // FILE SELECTED
+    // =================================
+
+    fi.onchange = function() {
+
+        if (fi.files.length === 0) {
+
+            return;
+
+        }
+
+        showImage(fi.files[0]);
+
+    };
+
+
+    // =================================
+    // SHOW SELECTED IMAGE
+    // =================================
+
+    function showImage(file) {
+
+        // Check image
+
+        if (!file.type.startsWith("image/")) {
+
+            alert(
+                "Please select a valid image."
+            );
+
+            return;
+
+        }
+
+
+        // Create image URL
+
+        const imageURL =
+            URL.createObjectURL(file);
+
+
+        // Show preview
+
+        previewImage.src =
+            imageURL;
+
+
+        previewContainer.style.display =
+            "block";
+
+
+        // Show predict button
+
+        btn.style.display =
+            "block";
+
+
+        // Enable button
+
+        btn.disabled =
+            false;
+
+    }
+
+
+    // =================================
+    // DRAG OVER
+    // =================================
+
+    dz.addEventListener(
+        "dragover",
+        function(event) {
+
+            event.preventDefault();
+
+            dz.classList.add(
+                "drag-active"
+            );
+
+        }
+    );
+
+
+    // =================================
+    // DRAG LEAVE
+    // =================================
+
+    dz.addEventListener(
+        "dragleave",
+        function() {
+
+            dz.classList.remove(
+                "drag-active"
+            );
+
+        }
+    );
+
+
+    // =================================
+    // DROP IMAGE
+    // =================================
+
+    dz.addEventListener(
+        "drop",
+        function(event) {
+
+            event.preventDefault();
+
+
+            dz.classList.remove(
+                "drag-active"
+            );
+
+
+            const files =
+                event.dataTransfer.files;
+
+
+            if (files.length > 0) {
+
+                // Put dropped file
+                // into input
+
+                fi.files =
+                    files;
+
+
+                showImage(
+                    files[0]
+                );
+
+            }
+
+        }
+    );
+
+
+    // =================================
+    // PREDICT
+    // =================================
+
+    btn.onclick = async function() {
+
+        // Check file
+
+        if (fi.files.length === 0) {
+
+            alert(
+                "Please select an image first."
+            );
+
+            return;
+
+        }
+
+
+        // Get file
+
+        const file =
+            fi.files[0];
+
+
+        // Create image URL
+
+        const imageURL =
+            URL.createObjectURL(file);
+
+
+        // =================================
+        // SHOW IMAGE IN RESULT
+        // =================================
+
+        resultImage.src =
+            imageURL;
+
+
+        // =================================
+        // CREATE FORM DATA
+        // =================================
+
+        const fd =
+            new FormData();
+
+
+        fd.append(
+            "file",
+            file
+        );
+
+
+        // =================================
+        // SHOW LOADING
+        // =================================
+
+        btn.disabled =
+            true;
+
+
+        btn.innerHTML =
+            '<i class="bi bi-hourglass-split"></i> Predicting...';
+
+
+        loading.style.display =
+            "block";
+
+
+        try {
+
+            // =================================
+            // SEND IMAGE TO FLASK
+            // =================================
+
+            const response =
+                await fetch(
+                    "/predict",
+                    {
+                        method: "POST",
+                        body: fd
+                    }
+                );
+
+
+            // =================================
+            // GET JSON RESULT
+            // =================================
+
+            const data =
+                await response.json();
+
+
+            // =================================
+            // CHECK RESPONSE
+            // =================================
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.error ||
+                    "Prediction failed"
+                );
+
+            }
+
+
+            // =================================
+            // SHOW RESULT CARD
+            // =================================
+
+            result.style.display =
+                "block";
+
+
+            emptyResult.style.display =
+                "none";
+
+
+            // =================================
+            // SHOW PREDICTION
+            // =================================
+
+            document.getElementById(
+                "res-name"
+            ).innerText =
+                data.prediction;
+
+
+            // =================================
+            // SHOW CONFIDENCE
+            // =================================
+
+            const confidence =
+                Number(data.confidence);
+
+
+            document.getElementById(
+                "res-conf"
+            ).innerText =
+                confidence.toFixed(2);
+
+
+            // =================================
+            // CONFIDENCE BAR
+            // =================================
+
+            confidenceBar.style.width =
+                confidence + "%";
+
+
+            // =================================
+            // SHOW FRUIT INFORMATION
+            // =================================
+
+            if (
+                data.info &&
+                data.info.about
+            ) {
+
+                document.getElementById(
+                    "res-about"
+                ).innerText =
+                    data.info.about;
+
+            }
+
+            else {
+
+                document.getElementById(
+                    "res-about"
+                ).innerText =
+                    "No additional information available.";
+
+            }
+
+
+        }
+
+        catch(error) {
+
+            console.error(error);
+
+
+            alert(
+                "Error: " +
+                error.message
+            );
+
+        }
+
+
+        finally {
+
+            // Hide loading
+
+            loading.style.display =
+                "none";
+
+
+            // Enable button
+
+            btn.disabled =
+                false;
+
+
+            btn.innerHTML =
+                '<i class="bi bi-magic"></i> Predict Fruit';
+
+        }
+
+    };
+
+
+    // =================================
+    // TRY AGAIN
+    // =================================
+
+    tryAgain.onclick = function() {
+
+        resetPage();
+
+    };
+
+
+    // =================================
+    // RESET PAGE
+    // =================================
+
+    function resetPage() {
+
+        // Clear input
+
+        fi.value =
+            "";
+
+
+        // Clear images
+
+        previewImage.src =
+            "";
+
+        resultImage.src =
+            "";
+
+
+        // Hide preview
+
+        previewContainer.style.display =
+            "none";
+
+
+        // Hide predict button
+
+        btn.style.display =
+            "none";
+
+
+        // Hide result
+
+        result.style.display =
+            "none";
+
+
+        // Show empty result
+
+        emptyResult.style.display =
+            "block";
+
+
+        // Reset confidence
+
+        confidenceBar.style.width =
+            "0%";
+
+
+        // Reset text
+
+        document.getElementById(
+            "res-name"
+        ).innerText =
+            "";
+
+
+        document.getElementById(
+            "res-conf"
+        ).innerText =
+            "0";
+
+
+        document.getElementById(
+            "res-about"
+        ).innerText =
+            "Information will appear here.";
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FruitVision AI | Image Classifier</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            <span class="logo-icon"><img style="width: 50px;height: 50px;object-fit: cover;border-radius: 2px;"
+            src="{{ url_for('static', filename='uploads/logo.jpg') }}"
+            alt="Fruit Vision AI Logo"
+        >
+            </span>
+            Fruit Vision AI
+        </a>
+
+        <span class="navbar-text"style="color:white">
+            CNN Deep Learning
+        </span>
+
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- LEFT -->
+            <div class="col-lg-6 hero-content">
+
+                <div class="ai-badge">
+                    <i class="bi bi-stars"></i>
+                    AI POWERED
+                </div>
+
+                <h1>
+                    Identify Any
+                    <span>Fruit</span>
+                    With AI
+                </h1>
+
+                <p>
+                    Upload an image and let our CNN deep learning model
+                    identify the fruit instantly with confidence.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/classifier" class="btn btn-primary-custom">
+                        <i class="bi bi-camera"></i>
+                        Try Classifier
+                    </a>
+
+                    <a href="#how-it-works" class="btn btn-outline-custom">
+                        How It Works
+                    </a>
+
+                </div>
+
+                <div class="stats">
+
+                    <div>
+                        <h4>95%+</h4>
+                        <p>Target Accuracy</p>
+                    </div>
+
+                    <div>
+                        <h4>4</h4>
+                        <p>Fruit Classes</p>
+                    </div>
+
+                    <div>
+                        <h4>AI</h4>
+                        <p>CNN Model</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT IMAGE -->
+            <div class="col-lg-6 hero-image">
+
+                <div class="fruit-card">
+
+                    <div class="floating fruit-one">🍎</div>
+                    <div class="floating fruit-two">🍌</div>
+                    <div class="floating fruit-three">🥭</div>
+                    <div class="floating fruit-four">🍊</div>
+
+                    <div class="scan-circle">
+
+                        <div class="scan-line"></div>
+
+                        <div class="center-fruit">
+                            🍎
+                        </div>
+
+                    </div>
+
+                    <div class="prediction-bubble">
+
+                        <div class="check-icon">
+                            ✓
+                        </div>
+
+                        <div>
+                            <small>AI Prediction</small>
+                            <strong>FRUIT</strong>
+                        </div>
+
+                        <span>98.7%</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>HOW IT WORKS</span>
+
+            <h2>
+                Smart. Simple. Fast.
+            </h2>
+
+            <p>
+                Our deep learning system analyzes your image
+                and predicts what fruit it contains.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                    </div>
+
+                    <h4>1. Upload</h4>
+
+                    <p>
+                        Upload a clear image of a fruit
+                        from your device.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+
+                    <h4>2. Analyze</h4>
+
+                    <p>
+                        Our CNN deep learning model
+                        analyzes the image.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <h4>3. Predict</h4>
+
+                    <p>
+                        Get the predicted fruit and
+                        confidence percentage.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container text-center">
+
+        <h5>🍎 Fruit Vision AI</h5>
+
+        <p>
+            Image Classification using <a href="/cnn" >Convolutional Neural Network [CNN] </a>& Python
+        </p>
+
+        <small>
+            Deep Learning Project
+        </small>
+
+    </div>
+
+
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Model Performance | AI Fruit Classifier</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Your CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="/">
+
+            🍎 AI Fruit Classifier
+
+        </a>
+
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="/">
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="/classifier">
+                        Classifier
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="/cnn">
+                        CNN
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link active"
+                       href="/performance">
+                        Performance
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="performance-hero">
+
+    <div class="container text-center text-white">
+
+        <span class="badge bg-light text-primary mb-3" style="background-color: transparent !important;
+             color: white !important;
+             font-size: 20px;
+             border: 2px solid white;
+             margin:5px;
+             font-weight: 700;">
+
+            MODEL EVALUATION
+
+        </span>
+
+
+        <h1 class="display-4 fw-bold">
+
+            CNN Model Performance
+
+        </h1>
+
+
+        <p class="lead">
+
+            Evaluation of our Deep Learning
+            Image Classification Model
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PERFORMANCE SUMMARY
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="badge bg-primary" style="background-color: transparent !important;
+             color: red !important;
+             font-size: 20px;
+             border: 2px solid red;
+             margin:5px;
+             font-weight: 700;">
+
+                PERFORMANCE SUMMARY
+
+            </span>
+
+
+            <h2 class="fw-bold mt-2">
+
+                Model Evaluation Metrics
+
+            </h2>
+
+
+            <p class="text-muted">
+
+                These metrics are used to evaluate
+                the performance of the CNN model.
+
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- ACCURACY -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="performance-card">
+
+                    <div class="metric-icon">
+
+                        <i class="bi bi-bullseye"></i>
+
+                    </div>
+
+
+                    <h2 id="accuracyValue">
+
+                        --%
+
+                    </h2>
+
+
+                    <h5>
+                        Accuracy
+                    </h5>
+
+
+                    <p>
+
+                        Percentage of correctly
+                        classified images.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PRECISION -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="performance-card">
+
+                    <div class="metric-icon">
+
+                        <i class="bi bi-crosshair"></i>
+
+                    </div>
+
+
+                    <h2 id="precisionValue">
+
+                        --%
+
+                    </h2>
+
+
+                    <h5>
+                        Precision
+                    </h5>
+
+
+                    <p>
+
+                        Measures how many predicted
+                        positives were actually correct.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RECALL -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="performance-card">
+
+                    <div class="metric-icon">
+
+                        <i class="bi bi-arrow-repeat"></i>
+
+                    </div>
+
+
+                    <h2 id="recallValue">
+
+                        --%
+
+                    </h2>
+
+
+                    <h5>
+                        Recall
+                    </h5>
+
+
+                    <p>
+
+                        Measures how many actual
+                        positive samples were detected.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- F1 SCORE -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="performance-card">
+
+                    <div class="metric-icon">
+
+                        <i class="bi bi-bar-chart-fill"></i>
+
+                    </div>
+
+
+                    <h2 id="f1Value">
+
+                        --%
+
+                    </h2>
+
+
+                    <h5>
+                        F1-Score
+                    </h5>
+
+
+                    <p>
+
+                        Harmonic mean of precision
+                        and recall.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MODEL INFORMATION
+===================================================== -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="badge bg-success" style="background-color: transparent !important;
+             color: red !important;
+             font-size: 20px;
+             border: 2px solid red;
+             margin:5px;
+             font-weight: 700;">
+
+                MODEL INFORMATION
+
+            </span>
+
+
+            <h2 class="fw-bold mt-2">
+
+                CNN Configuration
+
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-4">
+
+                <div class="model-info-card">
+
+                    <i class="bi bi-cpu"></i>
+
+                    <h5>
+                        Model
+                    </h5>
+
+                    <p>
+                        Convolutional Neural Network
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="model-info-card">
+
+                    <i class="bi bi-image"></i>
+
+                    <h5>
+                        Input Image
+                    </h5>
+
+                    <p>
+                        224 × 224 pixels
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="model-info-card">
+
+                    <i class="bi bi-tags"></i>
+
+                    <h5>
+                        Classification
+                    </h5>
+
+                    <p>
+                        Fruit Image Classification
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="model-info-card">
+
+                    <i class="bi bi-database"></i>
+
+                    <h5>
+                        Dataset
+                    </h5>
+
+                    <p>
+                        Fruit Image Dataset
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="model-info-card">
+
+                    <i class="bi bi-layers"></i>
+
+                    <h5>
+                        Architecture
+                    </h5>
+
+                    <p>
+                        CNN + ReLU + Pooling + Dense
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="model-info-card">
+
+                    <i class="bi bi-check-circle"></i>
+
+                    <h5>
+                        Task
+                    </h5>
+
+                    <p>
+                        Multi-Class Classification
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TRAINING VS VALIDATION ACCURACY
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="badge bg-primary" style="background-color: transparent !important;
+             color: red !important;
+             font-size: 20px;
+             border: 2px solid red;
+             margin:5px;
+             font-weight: 700;">
+
+                TRAINING ANALYSIS
+
+            </span>
+
+
+            <h2 class="fw-bold mt-2">
+
+                Training & Validation Accuracy
+
+            </h2>
+
+
+            <p class="text-muted">
+
+                The graph shows how the model learns
+                during each training epoch.
+
+            </p>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <canvas id="accuracyChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TRAINING VS VALIDATION LOSS
+===================================================== -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="badge bg-warning text-dark" style="background-color: transparent !important;
+             color: red !important;
+             font-size: 20px;
+             border: 2px solid red;
+             margin:5px;
+             font-weight: 700;">
+
+                LOSS ANALYSIS
+
+            </span>
+
+
+            <h2 class="fw-bold mt-2">
+
+                Training & Validation Loss
+
+            </h2>
+
+
+            <p class="text-muted">
+
+                Loss indicates how far the predictions
+                are from the actual labels.
+
+            </p>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <canvas id="lossChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONFUSION MATRIX
+===================================================== -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="badge bg-danger" style="background-color: transparent !important;
+             color: red !important;
+             font-size: 20px;
+             border: 2px solid red;
+             margin:5px;
+             font-weight: 700;">
+
+                CLASSIFICATION ANALYSIS
+
+            </span>
+
+
+            <h2 class="fw-bold mt-2">
+
+                Confusion Matrix
+
+            </h2>
+
+
+            <p class="text-muted">
+
+                A confusion matrix shows how many images
+                were correctly and incorrectly classified.
+
+            </p>
+
+        </div>
+        <div class="confusion-card">
+
+    <table class="table table-bordered text-center">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Actual / Predicted</th>
+                <th>Apple</th>
+                <th>Banana</th>
+                <th>Mango</th>
+                <th>Orange</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <th>Apple</th>
+
+                <td id="cm-apple-apple" class="correct">--</td>
+                <td id="cm-apple-banana">--</td>
+                <td id="cm-apple-mango">--</td>
+                <td id="cm-apple-orange">--</td>
+            </tr>
+
+            <tr>
+                <th>Banana</th>
+
+                <td id="cm-banana-apple">--</td>
+                <td id="cm-banana-banana" class="correct">--</td>
+                <td id="cm-banana-mango">--</td>
+                <td id="cm-banana-orange">--</td>
+            </tr>
+
+            <tr>
+                <th>Mango</th>
+
+                <td id="cm-mango-apple">--</td>
+                <td id="cm-mango-banana">--</td>
+                <td id="cm-mango-mango" class="correct">--</td>
+                <td id="cm-mango-orange">--</td>
+            </tr>
+
+            <tr>
+                <th>Orange</th>
+
+                <td id="cm-orange-apple">--</td>
+                <td id="cm-orange-banana">--</td>
+                <td id="cm-orange-mango">--</td>
+                <td id="cm-orange-orange" class="correct">--</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+        
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INTERPRETATION
+===================================================== -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+
+            <div class="col-md-6">
+
+                <div class="explanation-card">
+
+                    <h3>
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Good Model Performance
+
+                    </h3>
+
+
+                    <p>
+
+                        A good CNN model should perform
+                        consistently on training,
+                        validation and unseen test data.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            High test accuracy
+                        </li>
+
+                        <li>
+                            Low validation loss
+                        </li>
+
+                        <li>
+                            Small difference between
+                            training and validation accuracy
+                        </li>
+
+                        <li>
+                            Balanced precision and recall
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="col-md-6">
+
+                <div class="explanation-card">
+
+                    <h3>
+
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+
+                        Overfitting
+
+                    </h3>
+
+
+                    <p>
+
+                        Overfitting occurs when the model
+                        performs very well on training
+                        images but poorly on unseen images.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            Training accuracy very high
+                        </li>
+
+                        <li>
+                            Validation accuracy significantly lower
+                        </li>
+
+                        <li>
+                            Validation loss increases
+                        </li>
+
+                        <li>
+                            Model does not generalize well
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECT RESULT
+===================================================== -->
+
+<section class="py-5 project-result">
+
+    <div class="container text-center text-white">
+
+        <span class="badge bg-light text-primary" style="background-color: transparent !important;
+             color: white !important;
+             font-size: 20px;
+             border: 2px solid white;
+             margin:5px;
+             font-weight: 700;">
+
+            PROJECT RESULT
+
+        </span>
+
+
+        <h2 class="fw-bold mt-3">
+
+            AI Fruit Image Classification
+
+        </h2>
+
+
+        <p class="lead mx-auto"
+           style="max-width:800px;">
+
+            Our CNN model analyzes an uploaded image,
+            extracts important visual features and
+            predicts the corresponding fruit category
+            with a confidence score.
+
+        </p>
+
+
+        <a
+            href="/classifier"
+            class="btn btn-light btn-lg mt-3">
+
+            Try Image Classifier
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="bg-dark text-white text-center py-4">
+
+    <h5>
+        🍎 AI Fruit Classifier
+    </h5>
+
+
+    <p class="text-secondary">
+
+        Image Classification using
+        Convolutional Neural Network & Python
+
+    </p>
+
+
+    <small class="text-secondary">
+
+        Deep Learning Project
+
+    </small>
+
+</footer>
+
+
+<!-- =====================================================
+     PERFORMANCE JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    loadPerformance();
+
+});
+
+
+async function loadPerformance() {
+
+    try {
+
+        // =====================================================
+        // GET PERFORMANCE DATA FROM FLASK
+        // =====================================================
+
+        const response = await fetch("/performance-data");
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Performance data not found"
+            );
+
+        }
+
+
+        const data = await response.json();
+
+        console.log(
+            "Performance Data:",
+            data
+        );
+
+
+        // =====================================================
+        // METRICS
+        // =====================================================
+
+        document.getElementById(
+            "accuracyValue"
+        ).innerText =
+            Number(data.accuracy).toFixed(2) + "%";
+
+
+        document.getElementById(
+            "precisionValue"
+        ).innerText =
+            Number(data.precision).toFixed(2) + "%";
+
+
+        document.getElementById(
+            "recallValue"
+        ).innerText =
+            Number(data.recall).toFixed(2) + "%";
+
+
+        document.getElementById(
+            "f1Value"
+        ).innerText =
+            Number(data.f1_score).toFixed(2) + "%";
+
+
+        // =====================================================
+        // EPOCHS
+        // =====================================================
+
+        const epochs =
+            data.epochs || [];
+
+
+        // =====================================================
+        // TRAINING ACCURACY
+        // =====================================================
+
+        const trainingAccuracy =
+            data.training_accuracy || [];
+
+
+        // =====================================================
+        // VALIDATION ACCURACY
+        // =====================================================
+
+        const validationAccuracy =
+            data.validation_accuracy || [];
+
+
+        // =====================================================
+        // TRAINING LOSS
+        // =====================================================
+
+        const trainingLoss =
+            data.training_loss || [];
+
+
+        // =====================================================
+        // VALIDATION LOSS
+        // =====================================================
+
+        const validationLoss =
+            data.validation_loss || [];
+
+
+        // =====================================================
+        // ACCURACY CHART
+        // =====================================================
+
+        const accuracyCanvas =
+            document.getElementById(
+                "accuracyChart"
+            );
+
+
+        if (accuracyCanvas) {
+
+            new Chart(
+                accuracyCanvas,
+                {
+
+                    type: "line",
+
+                    data: {
+
+                        labels: epochs,
+
+                        datasets: [
+
+                            {
+
+                                label:
+                                    "Training Accuracy",
+
+                                data:
+                                    trainingAccuracy,
+
+                                tension: 0.4,
+
+                                fill: false,
+
+                                borderWidth: 3,
+
+                                pointRadius: 4
+
+                            },
+
+
+                            {
+
+                                label:
+                                    "Validation Accuracy",
+
+                                data:
+                                    validationAccuracy,
+
+                                tension: 0.4,
+
+                                fill: false,
+
+                                borderWidth: 3,
+
+                                pointRadius: 4
+
+                            }
+
+                        ]
+
+                    },
+
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+
+                        scales: {
+
+                            y: {
+
+                                min: 0,
+
+                                max: 1,
+
+                                title: {
+
+                                    display: true,
+
+                                    text:
+                                        "Accuracy"
+
+                                },
+
+
+                                ticks: {
+
+                                    callback:
+                                        function(value) {
+
+                                            return (
+                                                value * 100
+                                            ).toFixed(0) + "%";
+
+                                        }
+
+                                }
+
+                            },
+
+
+                            x: {
+
+                                title: {
+
+                                    display: true,
+
+                                    text:
+                                        "Epoch"
+
+                                }
+
+                            }
+
+                        },
+
+
+                        plugins: {
+
+                            legend: {
+
+                                display: true,
+
+                                position: "top"
+
+                            }
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        // =====================================================
+        // LOSS CHART
+        // =====================================================
+
+        const lossCanvas =
+            document.getElementById(
+                "lossChart"
+            );
+
+
+        if (lossCanvas) {
+
+            new Chart(
+                lossCanvas,
+                {
+
+                    type: "line",
+
+                    data: {
+
+                        labels: epochs,
+
+                        datasets: [
+
+                            {
+
+                                label:
+                                    "Training Loss",
+
+                                data:
+                                    trainingLoss,
+
+                                tension: 0.4,
+
+                                fill: false,
+
+                                borderWidth: 3,
+
+                                pointRadius: 4
+
+                            },
+
+
+                            {
+
+                                label:
+                                    "Validation Loss",
+
+                                data:
+                                    validationLoss,
+
+                                tension: 0.4,
+
+                                fill: false,
+
+                                borderWidth: 3,
+
+                                pointRadius: 4
+
+                            }
+
+                        ]
+
+                    },
+
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+
+                        scales: {
+
+                            y: {
+
+                                beginAtZero: true,
+
+                                title: {
+
+                                    display: true,
+
+                                    text:
+                                        "Loss"
+
+                                }
+
+                            },
+
+
+                            x: {
+
+                                title: {
+
+                                    display: true,
+
+                                    text:
+                                        "Epoch"
+
+                                }
+
+                            }
+
+                        },
+
+
+                        plugins: {
+
+                            legend: {
+
+                                display: true,
+
+                                position: "top"
+
+                            }
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        // =====================================================
+        // CONFUSION MATRIX
+        // =====================================================
+
+        loadConfusionMatrix(
+            data.confusion_matrix
+        );
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Performance loading error:",
+            error
+        );
+
+    }
+
+}
+
+
+
+// =====================================================
+// CONFUSION MATRIX FUNCTION
+// =====================================================
+
+function loadConfusionMatrix(matrix) {
+
+    try {
+
+        if (!matrix) {
+
+            console.error(
+                "confusion_matrix is missing"
+            );
+
+            return;
+
+        }
+
+
+        console.log(
+            "Confusion Matrix:",
+            matrix
+        );
+
+
+        // =====================================================
+        // APPLE
+        // =====================================================
+
+        document.getElementById(
+            "cm-apple-apple"
+        ).innerText =
+            matrix[0][0];
+
+
+        document.getElementById(
+            "cm-apple-banana"
+        ).innerText =
+            matrix[0][1];
+
+
+        document.getElementById(
+            "cm-apple-mango"
+        ).innerText =
+            matrix[0][2];
+
+
+        document.getElementById(
+            "cm-apple-orange"
+        ).innerText =
+            matrix[0][3];
+
+
+        // =====================================================
+        // BANANA
+        // =====================================================
+
+        document.getElementById(
+            "cm-banana-apple"
+        ).innerText =
+            matrix[1][0];
+
+
+        document.getElementById(
+            "cm-banana-banana"
+        ).innerText =
+            matrix[1][1];
+
+
+        document.getElementById(
+            "cm-banana-mango"
+        ).innerText =
+            matrix[1][2];
+
+
+        document.getElementById(
+            "cm-banana-orange"
+        ).innerText =
+            matrix[1][3];
+
+
+        // =====================================================
+        // MANGO
+        // =====================================================
+
+        document.getElementById(
+            "cm-mango-apple"
+        ).innerText =
+            matrix[2][0];
+
+
+        document.getElementById(
+            "cm-mango-banana"
+        ).innerText =
+            matrix[2][1];
+
+
+        document.getElementById(
+            "cm-mango-mango"
+        ).innerText =
+            matrix[2][2];
+
+
+        document.getElementById(
+            "cm-mango-orange"
+        ).innerText =
+            matrix[2][3];
+
+
+        // =====================================================
+        // ORANGE
+        // =====================================================
+
+        document.getElementById(
+            "cm-orange-apple"
+        ).innerText =
+            matrix[3][0];
+
+
+        document.getElementById(
+            "cm-orange-banana"
+        ).innerText =
+            matrix[3][1];
+
+
+        document.getElementById(
+            "cm-orange-mango"
+        ).innerText =
+            matrix[3][2];
+
+
+        document.getElementById(
+            "cm-orange-orange"
+        ).innerText =
+            matrix[3][3];
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Confusion matrix error:",
+            error
+        );
+
+    }
+
+}
+
+</script>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>
